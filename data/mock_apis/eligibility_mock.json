@@ -1,0 +1,12 @@
+{
+  "_disclaimer": "Synthetic member roster for the mock eligibility API. No real members.",
+  "members": {
+    "M-20417": {"patient_id": "P-1001", "plan": "Mock Medicare Advantage Gold", "coverage_start": "2026-01-01", "coverage_end": "2026-12-31"},
+    "M-31188": {"patient_id": "P-1002", "plan": "Mock Medicare Advantage Silver", "coverage_start": "2025-01-01", "coverage_end": "2026-12-31"},
+    "M-40022": {"patient_id": "P-1003", "plan": "Mock Commercial PPO", "coverage_start": "2024-07-01", "coverage_end": "2026-02-28"}
+  },
+  "_simulated_failures": {
+    "M-99999": "always times out (exercises the tool-timeout path)",
+    "M-50300": "returns an upstream 503 error (exercises the tool-error path)"
+  }
+}

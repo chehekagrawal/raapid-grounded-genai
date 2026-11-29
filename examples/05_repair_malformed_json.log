@@ -1,0 +1,4 @@
+2026-11-29 17:40:32,787 INFO grounded_rag ingested 8 docs -> 34 chunks; backend=mock model=mock-extractive-v1
+2026-11-29 17:40:32,787 INFO grounded_rag [1615679d8ea4] query='Is an audio-only telehealth visit acceptable for risk adjustment submission?' patient=None
+2026-11-29 17:40:32,788 INFO grounded_rag [1615679d8ea4] repair 1: truncated_json
+2026-11-29 17:40:32,789 INFO grounded_rag [1615679d8ea4] status=answered conf=0.95 review=True tools=0 llm_calls=2 latency_ms=2

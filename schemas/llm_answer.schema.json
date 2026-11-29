@@ -1,0 +1,158 @@
+{
+  "$defs": {
+    "LLMCitation": {
+      "additionalProperties": false,
+      "properties": {
+        "chunk_id": {
+          "pattern": "^[A-Za-z0-9_.\\-]+#c\\d+$",
+          "title": "Chunk Id",
+          "type": "string"
+        },
+        "quote": {
+          "description": "verbatim span copied from the chunk",
+          "maxLength": 500,
+          "minLength": 3,
+          "title": "Quote",
+          "type": "string"
+        }
+      },
+      "required": [
+        "chunk_id",
+        "quote"
+      ],
+      "title": "LLMCitation",
+      "type": "object"
+    },
+    "LLMClaim": {
+      "additionalProperties": false,
+      "properties": {
+        "statement": {
+          "maxLength": 600,
+          "minLength": 1,
+          "title": "Statement",
+          "type": "string"
+        },
+        "sources": {
+          "description": "chunk ids (doc#cN) or tool call refs (tool:<id>)",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Sources",
+          "type": "array"
+        }
+      },
+      "required": [
+        "statement",
+        "sources"
+      ],
+      "title": "LLMClaim",
+      "type": "object"
+    },
+    "LLMCodeSuggestion": {
+      "additionalProperties": false,
+      "properties": {
+        "code": {
+          "title": "Code",
+          "type": "string"
+        },
+        "description": {
+          "minLength": 1,
+          "title": "Description",
+          "type": "string"
+        },
+        "supporting_sources": {
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Supporting Sources",
+          "type": "array"
+        },
+        "tool_call_ref": {
+          "description": "tool:<call_id> of the icd10_lookup that returned this code",
+          "title": "Tool Call Ref",
+          "type": "string"
+        }
+      },
+      "required": [
+        "code",
+        "description",
+        "supporting_sources",
+        "tool_call_ref"
+      ],
+      "title": "LLMCodeSuggestion",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "status": {
+      "enum": [
+        "answered",
+        "partial",
+        "refused"
+      ],
+      "title": "Status",
+      "type": "string"
+    },
+    "answer": {
+      "maxLength": 4000,
+      "title": "Answer",
+      "type": "string"
+    },
+    "claims": {
+      "items": {
+        "$ref": "#/$defs/LLMClaim"
+      },
+      "title": "Claims",
+      "type": "array"
+    },
+    "citations": {
+      "items": {
+        "$ref": "#/$defs/LLMCitation"
+      },
+      "title": "Citations",
+      "type": "array"
+    },
+    "code_suggestions": {
+      "items": {
+        "$ref": "#/$defs/LLMCodeSuggestion"
+      },
+      "title": "Code Suggestions",
+      "type": "array"
+    },
+    "confidence": {
+      "maximum": 1.0,
+      "minimum": 0.0,
+      "title": "Confidence",
+      "type": "number"
+    },
+    "missing_information": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Missing Information",
+      "type": "array"
+    },
+    "refusal_reason": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Refusal Reason"
+    }
+  },
+  "required": [
+    "status",
+    "answer",
+    "confidence"
+  ],
+  "title": "LLMAnswer",
+  "type": "object"
+}

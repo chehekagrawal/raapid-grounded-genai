@@ -1,0 +1,49 @@
+{
+  "query": "What is the recommended insulin dosing for a pediatric patient with type 1 diabetes?",
+  "patient_id": null,
+  "status": "refused",
+  "answer": "",
+  "claims": [],
+  "citations": [],
+  "code_suggestions": [],
+  "tool_calls": [],
+  "confidence": 0.0,
+  "confidence_level": "low",
+  "missing_information": [
+    "No retrieved passage addresses: dosing, insulin, pediatr, recommend"
+  ],
+  "refusal_reason": "The retrieved context and tool results do not support an answer.",
+  "needs_human_review": true,
+  "review_reasons": [
+    "Answer status is 'refused'.",
+    "Low confidence (0.0)."
+  ],
+  "guardrail_flags": [],
+  "metadata": {
+    "request_id": "37a4adbb7f42",
+    "backend": "mock",
+    "model": "mock-extractive-v1",
+    "prompt_version": "v2",
+    "latency_ms": 2,
+    "repair_attempts": 0,
+    "usage": {
+      "input_tokens": 1242,
+      "output_tokens": 79,
+      "cache_read_input_tokens": 0,
+      "llm_calls": 1,
+      "est_cost_usd": 0.0
+    },
+    "retrieval": [
+      {
+        "chunk_id": "guideline_hcc_documentation_tips#c1",
+        "score": 0.1421,
+        "used_in_context": true
+      },
+      {
+        "chunk_id": "guideline_outpatient_coding#c2",
+        "score": 0.1009,
+        "used_in_context": true
+      }
+    ]
+  }
+}

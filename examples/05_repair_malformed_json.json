@@ -1,0 +1,108 @@
+{
+  "query": "Is an audio-only telehealth visit acceptable for risk adjustment submission?",
+  "patient_id": null,
+  "status": "answered",
+  "answer": "Audio-only telehealth visits are not acceptable for risk adjustment submission under this policy. [policy_payer_risk_adjustment#c1] MOCK POLICY WRITTEN FOR THIS EXERCISE - FICTIONAL PAYER This policy defines which encounters and diagnoses are acceptable for risk adjustment data submission to Mock Health Plan. [policy_payer_risk_adjustment#c0] Diagnoses are acceptable for risk adjustment only when they come from a face-to-face encounter with an acceptable provider type: physician (MD/DO), nurse practitioner, physician assistant, or clinical psychologist. [policy_payer_risk_adjustment#c1]",
+  "claims": [
+    {
+      "statement": "Audio-only telehealth visits are not acceptable for risk adjustment submission under this policy.",
+      "sources": [
+        "policy_payer_risk_adjustment#c1"
+      ],
+      "supported": true
+    },
+    {
+      "statement": "MOCK POLICY WRITTEN FOR THIS EXERCISE - FICTIONAL PAYER This policy defines which encounters and diagnoses are acceptable for risk adjustment data submission to Mock Health Plan.",
+      "sources": [
+        "policy_payer_risk_adjustment#c0"
+      ],
+      "supported": true
+    },
+    {
+      "statement": "Diagnoses are acceptable for risk adjustment only when they come from a face-to-face encounter with an acceptable provider type: physician (MD/DO), nurse practitioner, physician assistant, or clinical psychologist.",
+      "sources": [
+        "policy_payer_risk_adjustment#c1"
+      ],
+      "supported": true
+    }
+  ],
+  "citations": [
+    {
+      "chunk_id": "policy_payer_risk_adjustment#c1",
+      "doc_id": "policy_payer_risk_adjustment",
+      "doc_title": "Mock Payer Policy RA-104 - Risk Adjustment Data Submission Requirements",
+      "doc_type": "payer_policy",
+      "section": "2. Acceptable Encounters",
+      "quote": "Audio-only telehealth visits are not acceptable for risk adjustment submission under this policy.",
+      "verified": true
+    },
+    {
+      "chunk_id": "policy_payer_risk_adjustment#c0",
+      "doc_id": "policy_payer_risk_adjustment",
+      "doc_title": "Mock Payer Policy RA-104 - Risk Adjustment Data Submission Requirements",
+      "doc_type": "payer_policy",
+      "section": "Preamble + 1. Purpose",
+      "quote": "MOCK POLICY WRITTEN FOR THIS EXERCISE - FICTIONAL PAYER This policy defines which encounters and diagnoses are acceptable for risk adjustment data submission to Mock Health Plan.",
+      "verified": true
+    },
+    {
+      "chunk_id": "policy_payer_risk_adjustment#c1",
+      "doc_id": "policy_payer_risk_adjustment",
+      "doc_title": "Mock Payer Policy RA-104 - Risk Adjustment Data Submission Requirements",
+      "doc_type": "payer_policy",
+      "section": "2. Acceptable Encounters",
+      "quote": "Diagnoses are acceptable for risk adjustment only when they come from a face-to-face encounter with an acceptable provider type: physician (MD/DO), nurse practitioner, physician assistant, or clinical psychologist.",
+      "verified": true
+    }
+  ],
+  "code_suggestions": [],
+  "tool_calls": [],
+  "confidence": 0.95,
+  "confidence_level": "high",
+  "missing_information": [],
+  "refusal_reason": null,
+  "needs_human_review": true,
+  "review_reasons": [
+    "Model output needed 1 repair attempt(s)."
+  ],
+  "guardrail_flags": [
+    "repair:truncated_json"
+  ],
+  "metadata": {
+    "request_id": "1615679d8ea4",
+    "backend": "mock",
+    "model": "mock-extractive-v1",
+    "prompt_version": "v2",
+    "latency_ms": 2,
+    "repair_attempts": 1,
+    "usage": {
+      "input_tokens": 3328,
+      "output_tokens": 875,
+      "cache_read_input_tokens": 0,
+      "llm_calls": 2,
+      "est_cost_usd": 0.0
+    },
+    "retrieval": [
+      {
+        "chunk_id": "policy_payer_risk_adjustment#c1",
+        "score": 0.5077,
+        "used_in_context": true
+      },
+      {
+        "chunk_id": "policy_payer_risk_adjustment#c0",
+        "score": 0.2429,
+        "used_in_context": true
+      },
+      {
+        "chunk_id": "policy_payer_risk_adjustment#c4",
+        "score": 0.1152,
+        "used_in_context": true
+      },
+      {
+        "chunk_id": "policy_payer_risk_adjustment#c3",
+        "score": 0.1087,
+        "used_in_context": true
+      }
+    ]
+  }
+}

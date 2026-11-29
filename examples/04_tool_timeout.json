@@ -1,0 +1,78 @@
+{
+  "query": "Is member M-99999 eligible for coverage on 2026-03-14?",
+  "patient_id": null,
+  "status": "partial",
+  "answer": "The member must have active coverage on the date the program begins. [policy_prior_auth_cardiac_rehab#c2]",
+  "claims": [
+    {
+      "statement": "The member must have active coverage on the date the program begins.",
+      "sources": [
+        "policy_prior_auth_cardiac_rehab#c2"
+      ],
+      "supported": true
+    }
+  ],
+  "citations": [
+    {
+      "chunk_id": "policy_prior_auth_cardiac_rehab#c2",
+      "doc_id": "policy_prior_auth_cardiac_rehab",
+      "doc_title": "Mock Payer Policy PA-221 - Prior Authorization for Cardiac Rehabilitation",
+      "doc_type": "payer_policy",
+      "section": "Session Limits + Member Eligibility",
+      "quote": "The member must have active coverage on the date the program begins.",
+      "verified": true
+    }
+  ],
+  "code_suggestions": [],
+  "tool_calls": [
+    {
+      "call_id": "mock_001",
+      "tool": "eligibility_check",
+      "input": {
+        "member_id": "M-99999",
+        "service_date": "2026-03-14"
+      },
+      "ok": false,
+      "error_type": "timeout",
+      "error": "timed out after 2.0s",
+      "latency_ms": 2014,
+      "attempts": 1
+    }
+  ],
+  "confidence": 0.6,
+  "confidence_level": "medium",
+  "missing_information": [
+    "eligibility_check could not be completed (timeout: timed out after 2.0s)."
+  ],
+  "refusal_reason": null,
+  "needs_human_review": true,
+  "review_reasons": [
+    "Tool eligibility_check failed (timeout); its result is not verified.",
+    "Answer status is 'partial'."
+  ],
+  "guardrail_flags": [
+    "tool_error:eligibility_check:timeout"
+  ],
+  "metadata": {
+    "request_id": "d8626ee15914",
+    "backend": "mock",
+    "model": "mock-extractive-v1",
+    "prompt_version": "v2",
+    "latency_ms": 2016,
+    "repair_attempts": 0,
+    "usage": {
+      "input_tokens": 2290,
+      "output_tokens": 206,
+      "cache_read_input_tokens": 0,
+      "llm_calls": 2,
+      "est_cost_usd": 0.0
+    },
+    "retrieval": [
+      {
+        "chunk_id": "policy_prior_auth_cardiac_rehab#c2",
+        "score": 0.2555,
+        "used_in_context": true
+      }
+    ]
+  }
+}

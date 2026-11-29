@@ -1,0 +1,424 @@
+{
+  "$defs": {
+    "ResponseCitation": {
+      "properties": {
+        "chunk_id": {
+          "title": "Chunk Id",
+          "type": "string"
+        },
+        "doc_id": {
+          "title": "Doc Id",
+          "type": "string"
+        },
+        "doc_title": {
+          "title": "Doc Title",
+          "type": "string"
+        },
+        "doc_type": {
+          "title": "Doc Type",
+          "type": "string"
+        },
+        "section": {
+          "title": "Section",
+          "type": "string"
+        },
+        "quote": {
+          "title": "Quote",
+          "type": "string"
+        },
+        "verified": {
+          "description": "quote found verbatim (normalised) in the cited chunk",
+          "title": "Verified",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "chunk_id",
+        "doc_id",
+        "doc_title",
+        "doc_type",
+        "section",
+        "quote",
+        "verified"
+      ],
+      "title": "ResponseCitation",
+      "type": "object"
+    },
+    "ResponseClaim": {
+      "properties": {
+        "statement": {
+          "title": "Statement",
+          "type": "string"
+        },
+        "sources": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Sources",
+          "type": "array"
+        },
+        "supported": {
+          "title": "Supported",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "statement",
+        "sources",
+        "supported"
+      ],
+      "title": "ResponseClaim",
+      "type": "object"
+    },
+    "ResponseCode": {
+      "properties": {
+        "code": {
+          "title": "Code",
+          "type": "string"
+        },
+        "description": {
+          "title": "Description",
+          "type": "string"
+        },
+        "hcc_category": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Hcc Category"
+        },
+        "supporting_sources": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Supporting Sources",
+          "type": "array"
+        },
+        "tool_verified": {
+          "description": "code was returned by an icd10_lookup call in this request",
+          "title": "Tool Verified",
+          "type": "boolean"
+        },
+        "evidence_verified": {
+          "description": "supported by a clinical note of the in-scope patient",
+          "title": "Evidence Verified",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "code",
+        "description",
+        "supporting_sources",
+        "tool_verified",
+        "evidence_verified"
+      ],
+      "title": "ResponseCode",
+      "type": "object"
+    },
+    "ResponseMetadata": {
+      "properties": {
+        "request_id": {
+          "title": "Request Id",
+          "type": "string"
+        },
+        "backend": {
+          "title": "Backend",
+          "type": "string"
+        },
+        "model": {
+          "title": "Model",
+          "type": "string"
+        },
+        "prompt_version": {
+          "title": "Prompt Version",
+          "type": "string"
+        },
+        "latency_ms": {
+          "title": "Latency Ms",
+          "type": "integer"
+        },
+        "repair_attempts": {
+          "title": "Repair Attempts",
+          "type": "integer"
+        },
+        "usage": {
+          "$ref": "#/$defs/Usage"
+        },
+        "retrieval": {
+          "items": {
+            "$ref": "#/$defs/RetrievedChunk"
+          },
+          "title": "Retrieval",
+          "type": "array"
+        }
+      },
+      "required": [
+        "request_id",
+        "backend",
+        "model",
+        "prompt_version",
+        "latency_ms",
+        "repair_attempts",
+        "usage",
+        "retrieval"
+      ],
+      "title": "ResponseMetadata",
+      "type": "object"
+    },
+    "RetrievedChunk": {
+      "properties": {
+        "chunk_id": {
+          "title": "Chunk Id",
+          "type": "string"
+        },
+        "score": {
+          "title": "Score",
+          "type": "number"
+        },
+        "used_in_context": {
+          "title": "Used In Context",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "chunk_id",
+        "score",
+        "used_in_context"
+      ],
+      "title": "RetrievedChunk",
+      "type": "object"
+    },
+    "ToolTrace": {
+      "properties": {
+        "call_id": {
+          "title": "Call Id",
+          "type": "string"
+        },
+        "tool": {
+          "title": "Tool",
+          "type": "string"
+        },
+        "input": {
+          "additionalProperties": true,
+          "title": "Input",
+          "type": "object"
+        },
+        "ok": {
+          "title": "Ok",
+          "type": "boolean"
+        },
+        "error_type": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Error Type"
+        },
+        "error": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Error"
+        },
+        "latency_ms": {
+          "title": "Latency Ms",
+          "type": "integer"
+        },
+        "attempts": {
+          "title": "Attempts",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "call_id",
+        "tool",
+        "input",
+        "ok",
+        "latency_ms",
+        "attempts"
+      ],
+      "title": "ToolTrace",
+      "type": "object"
+    },
+    "Usage": {
+      "properties": {
+        "input_tokens": {
+          "default": 0,
+          "title": "Input Tokens",
+          "type": "integer"
+        },
+        "output_tokens": {
+          "default": 0,
+          "title": "Output Tokens",
+          "type": "integer"
+        },
+        "cache_read_input_tokens": {
+          "default": 0,
+          "title": "Cache Read Input Tokens",
+          "type": "integer"
+        },
+        "llm_calls": {
+          "default": 0,
+          "title": "Llm Calls",
+          "type": "integer"
+        },
+        "est_cost_usd": {
+          "default": 0.0,
+          "title": "Est Cost Usd",
+          "type": "number"
+        }
+      },
+      "title": "Usage",
+      "type": "object"
+    }
+  },
+  "properties": {
+    "query": {
+      "title": "Query",
+      "type": "string"
+    },
+    "patient_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Patient Id"
+    },
+    "status": {
+      "enum": [
+        "answered",
+        "partial",
+        "refused",
+        "error"
+      ],
+      "title": "Status",
+      "type": "string"
+    },
+    "answer": {
+      "title": "Answer",
+      "type": "string"
+    },
+    "claims": {
+      "items": {
+        "$ref": "#/$defs/ResponseClaim"
+      },
+      "title": "Claims",
+      "type": "array"
+    },
+    "citations": {
+      "items": {
+        "$ref": "#/$defs/ResponseCitation"
+      },
+      "title": "Citations",
+      "type": "array"
+    },
+    "code_suggestions": {
+      "items": {
+        "$ref": "#/$defs/ResponseCode"
+      },
+      "title": "Code Suggestions",
+      "type": "array"
+    },
+    "tool_calls": {
+      "items": {
+        "$ref": "#/$defs/ToolTrace"
+      },
+      "title": "Tool Calls",
+      "type": "array"
+    },
+    "confidence": {
+      "maximum": 1.0,
+      "minimum": 0.0,
+      "title": "Confidence",
+      "type": "number"
+    },
+    "confidence_level": {
+      "enum": [
+        "high",
+        "medium",
+        "low"
+      ],
+      "title": "Confidence Level",
+      "type": "string"
+    },
+    "missing_information": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Missing Information",
+      "type": "array"
+    },
+    "refusal_reason": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Refusal Reason"
+    },
+    "needs_human_review": {
+      "title": "Needs Human Review",
+      "type": "boolean"
+    },
+    "review_reasons": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Review Reasons",
+      "type": "array"
+    },
+    "guardrail_flags": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Guardrail Flags",
+      "type": "array"
+    },
+    "metadata": {
+      "$ref": "#/$defs/ResponseMetadata"
+    }
+  },
+  "required": [
+    "query",
+    "patient_id",
+    "status",
+    "answer",
+    "claims",
+    "citations",
+    "code_suggestions",
+    "tool_calls",
+    "confidence",
+    "confidence_level",
+    "missing_information",
+    "refusal_reason",
+    "needs_human_review",
+    "review_reasons",
+    "guardrail_flags",
+    "metadata"
+  ],
+  "title": "ServiceResponse",
+  "type": "object"
+}
